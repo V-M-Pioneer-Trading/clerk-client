@@ -59,7 +59,7 @@ Verified against 31d2cbc 2026-10-29.
 ## Build / test
 - Scripts: build (`tsc -p tsconfig.build.json`), typecheck, test (jest), lint (`--max-warnings 0`), check:readme, prepack = build. `package.json:22-29`
 - Local one-liner. `README.md:622-626`
-- Lint `base` comes from the eslint-config v1.1.0 tarball. `eslint.config.mjs:1-7`, `package.json:35`
+- Lint `base` comes from the eslint-config v1.2.0 tarball. `eslint.config.mjs:1-7`, `package.json:35`
 - Jest: ts-jest, `detectOpenHandles`. `jest.config.js:3-11`
 - CommonJS, node resolution, no `exports` map; node >= 18. `tsconfig.json:5-8`, `package.json:19-21`
 - Express types are local so the `.d.ts` needs no `@types/express`. `src/express.ts:88-139`, `.github/workflows/ci.yml:76-87`
