@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - run: npm ci
@@ -103,7 +103,7 @@ jobs:
             }
             console.log('require() ok');
           "
-          npm install --no-save typescript@5 @types/node@22 > /dev/null
+          npm install --no-save typescript@5 @types/node@24 > /dev/null
           # The installed tree must not have pulled Express in as a peer.
           if [ -d node_modules/@types/express ]; then
             echo "::error::@types/express is installed; the core probe would not prove anything"
@@ -161,7 +161,7 @@ jobs:
           # typescript and @types/node are re-listed because the previous step
           # installed them with --no-save, and npm prunes anything not in
           # package.json on the next install.
-          npm install --no-save typescript@5 @types/node@22 express@4 @types/express@4 > /dev/null
+          npm install --no-save typescript@5 @types/node@24 express@4 @types/express@4 > /dev/null
           cat > tsconfig.express.json <<'JSON'
           {
             "compilerOptions": {
