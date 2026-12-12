@@ -98,6 +98,9 @@ const trap = passthrough((req: Request, _res: Response, next: NextFunction): voi
     enumerable: true,
     value: recordingMap(distinct, "headersDistinct"),
   });
+  // Same for `headers`: on Node 24 it is built lazily from `rawHeaders` on
+  // first read, so read it before the Proxy goes in.
+  const headers = req.headers;
   const raw = req.rawHeaders;
   req.rawHeaders = new Proxy(raw, {
     get(target, key, receiver) {
@@ -112,7 +115,7 @@ const trap = passthrough((req: Request, _res: Response, next: NextFunction): voi
       return Reflect.get(target, key, receiver) as unknown;
     },
   });
-  req.headers = recordingMap(req.headers, "headers");
+  req.headers = recordingMap(headers, "headers");
   // eslint-disable-next-line @typescript-eslint/unbound-method -- always invoked with an explicit this via original.call(this, name)
   const original = req.get as (name: string) => unknown;
   req.get = req.header = function (this: unknown, name: string): unknown {
