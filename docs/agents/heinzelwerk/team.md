@@ -12,7 +12,7 @@ How heinzelwerk agents work in this repo. Mode rules (single repo vs workspace) 
   - `npm run build`
   - `npm test`
   - `npm run check:readme`
-  - `rm -f ./*.tgz`, then `.github/workflows/ci.yml` steps "Pack and check the tarball's contents" (:57) through "Prove a duplicated key is a malformed answer, from the tarball" (:576), in order, each copied to a temp script and run as written (heredocs inside)
+  - `rm -f ./*.tgz`, then `.github/workflows/ci.yml` steps "Pack and check the tarball's contents" (:61) through "Prove a duplicated key is a malformed answer, from the tarball" (:580), in order, each copied to a temp script and run as written (heredocs inside)
   - `npm audit --audit-level=high` (not in CI)
 - **Verified against**: 31d2cbc 2026-10-29 (checks and every ref in this file; retro bumps it)
 - **Coding standards**: lint `base` from the shared eslint-config release (`eslint.config.mjs:1`, `package.json:35`); `npm run lint` is `eslint . --max-warnings 0` (`package.json:26`).
@@ -28,9 +28,9 @@ How heinzelwerk agents work in this repo. Mode rules (single repo vs workspace) 
   - `src/messages.ts`, error paths in `src/center.ts`: secrets and URLs must stay out of messages and logs; nothing logs.
   - `test/fixtures/introspection.json`, `test/fixtures/SOURCE`, `test/conformance.test.ts:61-72`: vendored fixture pinned in two places; both must move together (see Contracts).
   - `.github/workflows/release.yml`: `v*` tag push releases (:10); `contents: write` only on the job `release` (:22); no lint, check:readme or tarball probes run in it.
-  - `package.json` `version`: the tag must equal it (`.github/workflows/release.yml:35-42`).
+  - `package.json` `version`: the tag must equal it (`.github/workflows/release.yml:40-47`).
   - `README.md` snippets: compiled and run by `scripts/check-readme.mjs`; an edit can break CI (`package.json:27`).
-  - `.github/workflows/ci.yml:57-667`: tarball-only proofs; green `npm test` is not green CI. The `require()` export list is hardcoded, so a new export needs adding (:96-98).
+  - `.github/workflows/ci.yml:61-671`: tarball-only proofs; green `npm test` is not green CI. The `require()` export list is hardcoded, so a new export needs adding (:100-102).
 - **Contracts** (see team-modes **Contract changes**; validator checks every diff touching these):
   - Provided: the public API re-exported in `src/index.ts:17-76`: `createAuthorizer`, `createIntrospector`, `createExpressAuth`, `createLaneDeriver`, `loadIntrospectionConfig`, `createCentralM2MTokenSource`, `MESSAGES` and the rest · consumers and pins (release URL v2.0.1 in package.json, sha512 in the lockfile, e.g. `../fleet-service/package-lock.json:2602-2605`):
     - `../agent-service/package.json:24` (`createExpressAuth`, `../agent-service/src/server.ts:211`)
