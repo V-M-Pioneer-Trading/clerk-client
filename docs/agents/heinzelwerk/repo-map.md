@@ -62,14 +62,14 @@ Verified against 31d2cbc 2026-10-29.
 - Lint `base` comes from the eslint-config v1.2.0 tarball. `eslint.config.mjs:1-7`, `package.json:35`
 - Jest: ts-jest, `detectOpenHandles`. `jest.config.js:3-11`
 - CommonJS, node resolution, no `exports` map; node >= 18. `tsconfig.json:5-8`, `package.json:19-21`
-- Express types are local so the `.d.ts` needs no `@types/express`. `src/express.ts:88-139`, `.github/workflows/ci.yml:76-87`
+- Express types are local so the `.d.ts` needs no `@types/express`. `src/express.ts:88-139`, `.github/workflows/ci.yml:79-90`
 - Express 4 dev deps. `package.json:31`, `package.json:37`
 
 ## CI (`.github/workflows/ci.yml`, job `test`)
-- Runs on pull_request and push to main; Node 22; read-only token. `.github/workflows/ci.yml:3-9`, `.github/workflows/ci.yml:14-15`, `.github/workflows/ci.yml:30`
-- Actions are SHA-pinned with a version comment. `.github/workflows/ci.yml:21-28`, `.github/workflows/release.yml:24-30`
-- Steps: `npm ci` `.github/workflows/ci.yml:33`, lint `:37`, typecheck `:41`, build `:43`, test `:45`, check:readme `:53`.
-- Tarball steps in `/tmp/consumer`: "Pack and check the tarball's contents" :57, "Install the tarball into a scratch CommonJS project" :88, "Typecheck the adapter against a real Express consumer" :154, "Prove the tarball enforces the registration rules at startup" :262, "Prove the generated-router mount enforces at runtime, from the tarball" :315, "Prove two Authorization lines are no credential, from the tarball" :419, "Prove a duplicated key is a malformed answer, from the tarball" :576.
+- Runs on pull_request and push to main; Node 24; read-only token. `.github/workflows/ci.yml:3-9`, `.github/workflows/ci.yml:14-15`, `.github/workflows/ci.yml:34`
+- Actions are SHA-pinned with a version comment. `.github/workflows/ci.yml:26-32`, `.github/workflows/release.yml:28-35`
+- Steps: `npm ci` `.github/workflows/ci.yml:37`, lint `:41`, typecheck `:45`, build `:47`, test `:49`, check:readme `:57`.
+- Tarball steps in `/tmp/consumer`: "Pack and check the tarball's contents" :61, "Install the tarball into a scratch CommonJS project" :92, "Typecheck the adapter against a real Express consumer" :158, "Prove the tarball enforces the registration rules at startup" :266, "Prove the generated-router mount enforces at runtime, from the tarball" :319, "Prove two Authorization lines are no credential, from the tarball" :423, "Prove a duplicated key is a malformed answer, from the tarball" :580.
 - The `require()` export check is a hardcoded 8-name list; a new export is unchecked unless added. `.github/workflows/ci.yml:94-98`
 
 ## Release (`.github/workflows/release.yml`)
