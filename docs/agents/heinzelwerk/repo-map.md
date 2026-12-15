@@ -83,7 +83,7 @@ Verified against 31d2cbc 2026-10-29.
 ## Traps
 - Green `npm test` is not green CI: the tarball-only steps run only in CI. `.github/workflows/ci.yml:57-667`
 - ts-jest typechecks only imported files; `npm run typecheck` and build cover the rest. `.github/workflows/ci.yml:39-41`
-- README snippets are compiled and run via `scripts/readme-prelude.ts`; `.readme-check/` is gitignored and lint-ignored. `scripts/check-readme.mjs:1-27`, `.gitignore:4`, `eslint.config.mjs:7`
+- README snippets are compiled and run via `scripts/readme-prelude.ts`; `.readme-check/` is gitignored and lint-ignored. `scripts/check-readme.mjs:1-27`, `.gitignore:4`, `eslint.config.mjs:6`
 - BOM or invalid UTF-8 is read leniently here, unlike the Go and Java clients. `src/center.ts:205-210`
 - CHANGELOG "Unreleased" is tests only: no code change, no release. `CHANGELOG.md:3-5`
 
