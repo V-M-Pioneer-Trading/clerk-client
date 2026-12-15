@@ -348,12 +348,13 @@ describe("three lines are not one either", () => {
  * entries (2000 by default: ~1000 lines, five kilobytes of `x: 1`, far under
  * the 16 KiB `maxHeaderSize`) depends on the version:
  *
- * - Node 22 (22.23, what `node:22-alpine` and CI run) answers `431 Request
- *   Header Fields Too Large` itself, before any handler runs.
- * - Node 25 (25.0) hands the app TRUNCATED lists — `rawHeaders` overshoots to
- *   2046 entries at 1100 fillers, being filled in batches, while `headers`
- *   stops at 2000 — so a second `Authorization` line after the filler is
- *   simply not there to count. That is the hole the limit check closes.
+ * - Node 22 (22.23) and Node 24 (24.21) answer `431 Request Header Fields
+ *   Too Large` themselves, before any handler runs.
+ * - Node 25 hands the app TRUNCATED lists — on 25.0 `rawHeaders` overshoots
+ *   to 2046 entries at 1100 fillers, being filled in batches, while `headers`
+ *   stops at 2000 (25.9 cuts `rawHeaders` at 2000) — so a second
+ *   `Authorization` line after the filler is simply not there to count. That
+ *   is the hole the limit check closes.
  *
  * Both are safe once the check exists; neither may ask the center.
  */

@@ -155,10 +155,11 @@ see the count, so its caller applies the rule; see
 unknowable is cheap. Node has a header-count limit of `2 × server.maxHeadersCount`
 entries: 2000 by default, which is about a thousand lines, roughly five
 kilobytes of `x: 1` and far under the 16 KiB `maxHeaderSize`. What happens
-past it depends on the version. Node 22 (what `node:22-alpine` runs) answers
+past it depends on the version. Node 22 (22.23) and Node 24 (24.21) answer
 `431 Request Header Fields Too Large` before any handler runs; Node 25 hands
-the app **truncated** lists — `rawHeaders` overshoots to 2046 entries, being
-filled in batches, while `headers` stops at 2000 — so a second
+the app **truncated** lists — on 25.0 `rawHeaders` overshoots to 2046 entries,
+being filled in batches, while `headers` stops at 2000 (25.9 cuts `rawHeaders`
+at 2000) — so a second
 `Authorization` line sent after the filler is simply not there to count. The
 check exists for the truncated list, and does not depend on which version is
 running: a request whose `rawHeaders` has reached the limit is no credential,
