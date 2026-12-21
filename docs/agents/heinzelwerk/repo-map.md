@@ -52,9 +52,9 @@ Verified against 31d2cbc 2026-10-29.
 - Both files are `-text` (no EOL rewrite). `test/fixtures/SOURCE`, `.gitattributes:6-7`
 - Conformance checks bytes and sha against SOURCE and against a hardcoded sha literal; asserts version 7 and the sorted case names. `test/conformance.test.ts:61-72`, `:162`, `:76`, `:138`
 - An unknown `expect` key throws. `test/support/fixture.ts:101-106`
-- Re-vendor: commands at `test/fixtures/SOURCE:33-39`; also update the sha literal and the version test (`test/conformance.test.ts:61-72`, `:162`), which SOURCE does not mention. Change meta first.
+- Re-vendor: commands at `test/fixtures/SOURCE:32-38`; also update the sha literal and the version test (`test/conformance.test.ts:61-72`, `:162`), which SOURCE does not mention. Change meta first.
 - meta validates the fixture. `../meta/.github/workflows/validate.yml:45-46`
-- Merge vs squash of the meta PR changes only the SOURCE commit. `test/fixtures/SOURCE:12-16`
+- A vendoring pin names the commit on meta main that last changed the fixture (`git log -1` on origin/main), never a SHA copied from the PR branch, so a squash merge of the meta PR is safe. `test/fixtures/SOURCE:12-15`
 
 ## Build / test
 - Scripts: build (`tsc -p tsconfig.build.json`), typecheck, test (jest), lint (`--max-warnings 0`), check:readme, prepack = build. `package.json:22-29`
